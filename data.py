@@ -11,7 +11,7 @@ Data scientist and computational neuroscience researcher with 4+ years of experi
 """
 
 CONTACT = {
-    "email": "fatemeh.soleymanimog@ucalgary.ca  ",
+    "email": "s.fatemeh.moghadam@gmail.com  ",
     "linkedin": "https://www.linkedin.com/in/fatemeh-so-mo/",   # or "" to hide
     "github": "https://github.com/So-mo-on",         # or "" to hide
     # "twitter": "",                                        # or "" to hide

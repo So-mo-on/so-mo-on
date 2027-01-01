@@ -25,6 +25,7 @@ https://so-mo-on.net/
 - `data.py`: all the text on the site
 - `build.py`: turns `data.py` and `templates/` into the finished web pages
 - `requirements.txt`: what `build.py` needs (only Jinja2)
+- `wrangler.jsonc`: tells Cloudflare which folder to publish
 - `templates/`: the layout and design of each page
 - `static/`: the SymptoNet search and its data
 - `public/`: the finished pages. Made by `build.py`, so don't edit it: changes there are lost.

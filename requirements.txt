@@ -1,10 +1,2 @@
-# requirements.txt
-# Install everything with: pip install -r requirements.txt
-flask
-pandas
-networkx
-plotly
-scikit-learn
-requests
-gunicorn
-python-dotenv
+# Needed to build the site: pip install -r requirements.txt
+jinja2

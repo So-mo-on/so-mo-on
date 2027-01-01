@@ -1,8 +1,8 @@
 <!--
   templates/index.html — CV / Home Page
   ══════════════════════════════════════
-  Extends base.html. Shows: hero, skills, experience, projects, presentations.
-  All content comes from data.py via app.py — no need to edit this file
+  Extends base.html. Shows: hero, work, research, education, presentations, skills.
+  All content comes from data.py via build.py — no need to edit this file
   unless you want to change the HTML structure.
 -->
 {% extends "base.html" %}
@@ -39,24 +39,6 @@
     </div>
   </section>
 
-  <!-- ══ SKILLS ════════════════════════════════════════════════════ -->
-  <section class="section">
-    <h2 class="section-title">Skills</h2>
-
-    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:1rem;">
-      {% for group in skills %}
-        <div class="card">
-          <div class="card-title" style="color:var(--accent2);">{{ group.category }}</div>
-          <div class="tags" style="margin-top:0.5rem;">
-            {% for item in group.skills %}
-              <span class="tag">{{ item }}</span>
-            {% endfor %}
-          </div>
-        </div>
-      {% endfor %}
-    </div>
-  </section>
-
   <!-- ══ WORK EXPERIENCE ═══════════════════════════════════════════ -->
   <section class="section">
     <h2 class="section-title">Work Experience</h2>
@@ -82,22 +64,35 @@
     {% endfor %}
   </section>
 
-  <!-- ══ PROJECTS ══════════════════════════════════════════════════ -->
+  <!-- ══ RESEARCH EXPERIENCE (PROJECTS in data.py) ══════════════════════════════════════════════════ -->
   <section class="section">
-    <h2 class="section-title">Projects</h2>
+    <h2 class="section-title">Research Experience</h2>
 
     {% for project in projects %}
       <div class="card">
         <div class="card-title">{{ project.title }}</div>
+        {% if project.institution %}
+          <div class="card-meta" style="color:var(--accent); margin-bottom:0.5rem;">{{ project.institution }}</div>
+        {% endif %}
         <div class="card-desc" style="margin-top:0.3rem;">{{ project.description }}</div>
-        <div class="tags">
-          {% for t in project.tech %}
-            <span class="tag">{{ t }}</span>
-          {% endfor %}
-        </div>
         {% if project.link %}
           <a class="btn" href="{{ project.link }}">{{ project.link_label }}</a>
         {% endif %}
+      </div>
+    {% endfor %}
+  </section>
+
+  <!-- ══ EDUCATION ═════════════════════════════════════════════════ -->
+  <section class="section">
+    <h2 class="section-title">Education</h2>
+
+    {% for item in education %}
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem;">
+          <div class="card-title">{{ item.degree }}</div>
+          <div class="card-meta">{{ item.period }}</div>
+        </div>
+        <div class="card-meta" style="color:var(--accent); margin-bottom:0;">{{ item.school }}</div>
       </div>
     {% endfor %}
   </section>
@@ -117,6 +112,24 @@
         {% endif %}
       </div>
     {% endfor %}
+  </section>
+
+  <!-- ══ SKILLS ════════════════════════════════════════════════════ -->
+  <section class="section">
+    <h2 class="section-title">Skills</h2>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:1rem;">
+      {% for group in skills %}
+        <div class="card">
+          <div class="card-title" style="color:var(--accent2);">{{ group.category }}</div>
+          <div class="tags" style="margin-top:0.5rem;">
+            {% for item in group.skills %}
+              <span class="tag">{{ item }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
   </section>
 
 {% endblock %}

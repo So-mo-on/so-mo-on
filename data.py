@@ -1,13 +1,11 @@
-import os
-
 # ─────────────────────────────────────────────
 # BASIC INFO
 # ─────────────────────────────────────────────
 
 NAME = "Fatemeh S. Moghadam"
-TAGLINE = "Data science · Network science . Computational neuroscience"
+TAGLINE = "Data Science & AI/ML · Biosignals & Brain–Computer Interfaces · Computational & Cognitive Neuroscience"
 ABOUT = """
-Data scientist and computational neuroscience researcher with 4+ years of experience analyzing complex biomedical data. Skilled in machine learning, NLP, network analysis, and statistical modeling, with applications in fMRI, clinical text, and time-series data.
+Data scientist working in biosignal R&D and brain–computer interfaces (BCI), with a research background in computational neuroscience. 4+ years of experience analyzing complex biomedical data, including fMRI, time-series, and clinical text, using machine learning, network analysis, and statistical modeling. 
 """
 
 CONTACT = {
@@ -25,6 +23,27 @@ CONTACT = {
 # Add or remove categories freely.
 
 SKILLS = [
+    {
+        "category": "Biosignals & Neurotechnology",
+        "skills": [
+            "Brain–Computer Interfaces (BCI)", "Biosignal Analysis",
+            "Brain Time-Series Analysis", "Biomarker Identification"
+        ],
+    },
+    {
+        "category": "Computational & Cognitive Neuroscience",
+        "skills": [
+            "fMRI Analysis", "Brain Network Connectivity",
+            "Neural Dynamics", "Hopfield & Ising Models"
+        ],
+    },
+    {
+        "category": "Neuroimaging & Health Data",
+        "skills": [
+            "fMRIprep", "nilearn", "FSLeyes", "CONN Toolbox",
+            "Hormonal Data Analysis",
+            "Phenotypic & Demographic Data"]
+    },
     {
         "category": "Programming Languages",
         "skills": ["Python", "R", "SQL", "MATLAB", "C", "C++"],
@@ -44,13 +63,6 @@ SKILLS = [
             "Community Detection",
             "Complex Systems Modeling"
         ],
-    },
-    {
-        "category": "Neuroimaging & Health Data",
-        "skills": [
-            "fMRIprep", "nilearn", "FSLeyes", "CONN Toolbox",
-            "Brain Time-Series Analysis", "Biomarker Identification", "Hormonal Data Analysis",
-            "Phenotypic & Demographic Data"]
     },
     {
         "category": "NLP & Text Mining",
@@ -87,9 +99,16 @@ SKILLS = [
 
 WORK_EXPERIENCES = [
     {
+        "title": "Data Scientist, AI/ML & Biosignal R&D",
+        "company": "Possibility Neurotechnologies",
+        "period": "December 2026 – Present",
+        "description": "Biosignal research and development for brain–computer interfaces, using data science, AI, and machine learning.",
+        "tech": ["Biosignals", "Brain–Computer Interfaces (BCI)", "Machine Learning", "AI"],
+    },
+    {
         "title": "Mathematics Specialist",
         "company": "Turing Inc.",
-        "period": "Summer 2025 – Present",
+        "period": "Summer 2025 – Fall 2026",
         "description": "Authored and evaluated mathematical tasks to support LLM fine-tuning. Designed evaluation rubrics to improve training data quality.",
        "tech": ["LLM Evaluation", "Prompt Engineering", "Statistical Reasoning", "Data Quality", "Python"],
     },
@@ -111,12 +130,13 @@ WORK_EXPERIENCES = [
 
 
 # ─────────────────────────────────────────────
-# PROJECTS
+# RESEARCH EXPERIENCE
 # ─────────────────────────────────────────────
 
 PROJECTS = [
     {
         "title": "fMRI Network Analysis",
+        "institution": "University of Calgary",
         "description": "Large-scale fMRI analysis pipeline studying ovarian hormone effects on brain network topology.",
         "tech": [
             "Python", "fMRIprep", "nilearn", "NetworkX",
@@ -125,16 +145,17 @@ PROJECTS = [
         "link": "",
         "link_label": "",
     },
-    {
-        "title": "Scientific Literature Network Explorer",
-        "description": "Interactive web app mapping relationships between papers, authors, and topics to help researchers explore academic landscapes.",
-        "tech": [
-            "Python", "Streamlit", "Flask",
-            "PyVis", "Matplotlib", "Data Visualization"
-        ],
-        "link": "",
-        "link_label": "",
-    },
+    # Hidden from the portfolio (SciNet):
+    # {
+    #     "title": "Scientific Literature Network Explorer",
+    #     "description": "Interactive web app mapping relationships between papers, authors, and topics to help researchers explore academic landscapes.",
+    #     "tech": [
+    #         "Python", "Streamlit", "Flask",
+    #         "PyVis", "Matplotlib", "Data Visualization"
+    #     ],
+    #     "link": "",
+    #     "link_label": "",
+    # },
     # {
     #     "title": "Medical NLP & Condition Network Modeling",
     #     "description": "Interactive web app mapping relationships between papers, authors, and topics to help researchers explore academic landscapes.",
@@ -147,6 +168,7 @@ PROJECTS = [
     # },
     {
         "title": "Neural Dynamics During Problem Solving",
+        "institution": "School of Cognitive Sciences, IPM (Institute for Research in Fundamental Sciences)",
         "description": "Analyzed fMRI time-series to study brain dynamics during insight problem solving using Hopfield and Ising models.",
         "tech": [
             "Python", "MATLAB",
@@ -157,6 +179,7 @@ PROJECTS = [
     },
     {
         "title": "Collective Motion",
+        "institution": "Sharif University of Technology",
         "description": "Simulated the collective behavior of bird flocks and their phase transitions.",
         "tech": [
             "Python",
@@ -166,6 +189,25 @@ PROJECTS = [
         ],
         "link": "",
         "link_label": "",
+    },
+]
+
+
+# ─────────────────────────────────────────────
+# EDUCATION
+# ─────────────────────────────────────────────
+# List from most recent to oldest.
+
+EDUCATION = [
+    {
+        "degree": "Master's in Complex Systems Physics",
+        "school": "University of Calgary",
+        "period": "September 2023 – March 2026",
+    },
+    {
+        "degree": "Bachelor's in Physics",
+        "school": "Sharif University of Technology",
+        "period": "September 2018 – January 2023",
     },
 ]
 
@@ -258,21 +300,3 @@ PAPERS = [
         "link": "https://example.com/climate",
     },
 ]
-
-
-# ─────────────────────────────────────────────
-# ANALYTICS TOOL PAGE
-# ─────────────────────────────────────────────
-
-ANALYTICS_TOOL_TITLE = "symptonet"
-ANALYTICS_TOOL_DESCRIPTION = """
-This is my Python data analytics function — available for you to try directly in the browser.
-Paste comma-separated numbers below and the tool will compute statistics for you.
-"""
-ANALYTICS_TOOL_INSTRUCTIONS = "Enter comma-separated numbers (e.g. 12, 45, 7, 88, 23)"
-
-
-SCINET_TOOL_TITLE = "SciNet"
-SCINET_TOOL_DESCRIPTION = "Description of your SciNet tool here."
-
-SEMANTIC_SCHOLAR_API_KEY = os.getenv("API_KEY")

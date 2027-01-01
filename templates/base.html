@@ -170,10 +170,9 @@
   <nav>
     <span class="nav-brand">{{ name }}</span>
     <ul class="nav-links">
-      <li><a href="/"         class="{{ 'active' if request.path == '/' }}">CV</a></li>
-<!--      <li><a href="/writing"  class="{{ 'active' if request.path == '/writing' }}">Writing</a></li>-->
-      <li><a href="/symptonet" class="{{ 'active' if request.path == '/analytics' }}">symptonet</a></li>
-      <li><a href="/scinet" class="{{ 'active' if request.path == '/scinet' }}">SciNet</a></li>
+      <li><a href="/"         class="{{ 'active' if path == '/' }}">CV</a></li>
+<!--      <li><a href="/writing"  class="{{ 'active' if path == '/writing' }}">Writing</a></li>-->
+      {# /symptonet is linked from the CV: keep it working, but out of the menu. #}
     </ul>
   </nav>
 
@@ -184,7 +183,7 @@
   </main>
 
   <footer>
-    Built with Python + Flask · {{ name }}
+    {{ name }}
   </footer>
 {% block extra_scripts %}{% endblock %}
 </body>

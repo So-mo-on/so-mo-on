@@ -70,6 +70,7 @@ here</a>.
 {% endblock %}
 
 {% block extra_scripts %}
+<script src="/static/symptonet.js"></script>
 <script>
 const canvas = document.getElementById("c");
 const ctx    = canvas.getContext("2d");
@@ -178,7 +179,10 @@ window.addEventListener("resize",     () => { if (nodes.length) draw(); });
 
 // ── Autocomplete ──────────────────────────────────────────────────
 let labels = [];
-fetch("/autocomplete").then(r => r.json()).then(l => { labels = l; });
+const graphReady = loadSymptonet();
+graphReady.then(
+  g => { labels = [...g.labels.values()].sort(); },
+  err => { document.getElementById("status").textContent = err.message; });
 
 const input  = document.getElementById("q");
 const acList = document.getElementById("ac-list");
@@ -210,19 +214,17 @@ async function searchNode() {
   if (!q) return;
   document.getElementById("status").textContent = "Searching…";
 
-  const res  = await fetch("/run-analytics", {
-    method:  "POST",
-    headers: {"Content-Type": "application/json"},
-    body:    JSON.stringify({data: q}),
-  });
-  const data = await res.json();
-
-  if (!data.success || data.result.error) {
-    document.getElementById("status").textContent = data.result?.error || data.error;
+  let r;
+  try {
+    r = searchSymptonet(await graphReady, q);
+  } catch (err) {
+    r = {error: err.message};
+  }
+  if (r.error) {
+    document.getElementById("status").textContent = r.error;
     return;
   }
 
-  const r = data.result;
   nodes = r.nodes;
   edges = r.edges;
   panX  = 0; panY = 0;
